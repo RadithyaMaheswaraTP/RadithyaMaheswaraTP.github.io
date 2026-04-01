@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak</title>
+    <link rel="stylesheet" href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <!-- NAVBAR MULAI DISINI -->
+    <div class="container fixed-top mt-3">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold text-gradient" href="index.html">DithzzCV</a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuSaya">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuSaya">
+                    <ul class="navbar-nav ms-auto gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Tentang.html">Tentang</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Pendidikan.html">Pendidikan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Pengalamanorganisasi.html">Organisasi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Prestasi.html">Prestasi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Kemampuan.html">Kemampuan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-primary text-white px-4 rounded-pill active"
+                                href="Kontak.html">Kontak</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <br><br><br>
+    <!-- NAVBAR SELESAI -->
+
+    <div class="container mt-5 text-center">
+        <h1 class="fw-bold">My Kontak</h1>
+        <div class="mx-auto bg-primary" style="height: 3px; width: 50px;"></div>
+        <div class="container mt-5 text-center">
+            <div class="container my-5 py-5">
+                <style>
+                    /* --- TRANSISI GLOBAL --- */
+                    .kartu-kontak,
+                    .item-sosmed,
+                    .ikon-bulat,
+                    .ikon-bulat img {
+                        transition: all 0.3s ease-in-out;
+                    }
+
+                    /* --- KARTU UTAMA --- */
+                    .kartu-kontak:hover {
+                        transform: translateY(-10px);
+                        background-color: #ffffff !important;
+                        border: 1px solid #0d6efd !important;
+                        box-shadow: 0 15px 30px rgba(13, 110, 253, 0.15) !important;
+                    }
+
+                    /* --- IKON BULAT (Full Profile Style) --- */
+                    .ikon-bulat {
+                        width: 55px;
+                        height: 55px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 50%;
+                        flex-shrink: 0;
+                        overflow: hidden;
+                        /* Penting: agar gambar tidak keluar jalur lingkaran */
+                        border: 2px solid #eee;
+                        /* Frame halus saat diam */
+                    }
+
+                    .ikon-bulat img {
+                        width: 100%;
+                        /* Gambar memenuhi lebar lingkaran */
+                        height: 100%;
+                        /* Gambar memenuhi tinggi lingkaran */
+                        object-fit: cover;
+                        /* Gambar dipotong rapi agar tetap proporsional */
+                    }
+
+                    /* --- ITEM SOSMED (Efek Klik & Hover) --- */
+                    .item-sosmed {
+                        border: 1px solid transparent;
+                        border-bottom: 1px solid #eee;
+                        cursor: pointer;
+                        /* Memberi tanda bahwa ini bisa diklik */
+                    }
+
+                    .item-sosmed:last-child {
+                        border-bottom: none;
+                    }
+
+                    .item-sosmed:hover {
+                        background-color: #f8f9fa !important;
+                        border: 1px solid #0d6efd !important;
+                        border-radius: 12px;
+                        transform: translateX(10px);
+                    }
+
+                    /* Efek pada gambar/profil saat hover */
+                    .item-sosmed:hover .ikon-bulat {
+                        border-color: #0d6efd !important;
+                        transform: scale(1.05);
+                    }
+
+                    .text-gradient {
+                        background: linear-gradient(45deg, #0d6efd, #6610f2);
+                        /* Warna Biru ke Ungu */
+                        -webkit-background-clip: text;
+                        -webkit-text-fill-color: transparent;
+                    }
+
+                    /* Efek Kaca Buram (Glassmorphism) dan Melayang */
+                    .navbar-custom {
+                        background: rgba(255, 255, 255, 0.75);
+                        backdrop-filter: blur(12px);
+                        -webkit-backdrop-filter: blur(12px);
+                        /* Untuk dukungan Safari */
+                        border: 1px solid rgba(255, 255, 255, 0.3);
+                        border-radius: 50px;
+                        /* Membuat ujung navbar melengkung (pill shape) */
+                        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+                        transition: all 0.3s ease;
+                    }
+
+                    /* Animasi Hover pada Link Menu */
+                    .navbar-custom .nav-link {
+                        font-weight: 500;
+                        color: #495057;
+                        position: relative;
+                        transition: color 0.3s ease;
+                    }
+
+                    .navbar-custom .nav-link:hover {
+                        color: #0d6efd;
+                        /* Warna biru primary saat di-hover */
+                    }
+
+                    /* Garis bawah animasi saat di-hover (Kecuali tombol kontak) */
+                    .navbar-custom .nav-link:not(.btn)::after {
+                        content: '';
+                        position: absolute;
+                        width: 0;
+                        height: 2px;
+                        bottom: 0;
+                        left: 50%;
+                        background-color: #0d6efd;
+                        transition: all 0.3s ease;
+                        transform: translateX(-50%);
+                    }
+
+                    .navbar-custom .nav-link:not(.btn):hover::after {
+                        width: 70%;
+                    }
+                </style>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-4 col-md-5 text-start">
+                        <div class="kartu-kontak card border-0 shadow-sm h-100 p-4 p-lg-5 rounded-4 bg-white">
+
+                            <h5 class="fw-bold mb-4 text-dark text-center">GET IN TOUCH</h5>
+
+                            <style>
+                                .ikon-bulat {
+                                    width: 50px;
+                                    height: 50px;
+                                    border-radius: 50%;
+                                    overflow: hidden;
+                                    /* Agar gambar di dalam ikut bulat */
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    background-color: #fff;
+                                }
+
+                                .ikon-bulat img {
+                                    width: 100%;
+                                    height: 100%;
+                                    object-fit: cover;
+                                    /* Agar gambar tidak ketarik/distorsi */
+                                }
+
+                                /* Efek hover halus untuk baris kontak */
+                                .kontak-item {
+                                    transition: transform 0.2s ease;
+                                }
+
+                                .kontak-item:hover {
+                                    transform: translateX(5px);
+                                }
+                            </style>
+
+                            <div class="d-flex align-items-center mb-4 kontak-item text-decoration-none">
+
+                                <div class="ikon-bulat me-3 shadow-sm flex-shrink-0">
+                                    <img src="aset gambar/email.png"
+                                        alt="Email">
+                                </div>
+
+                                <div class="overflow-hidden">
+                                    <h6 class="mb-0 fw-bold text-dark">EMAIL:</h6>
+                                    <span
+                                        class="text-muted small text-break">radithyamaheswaratyagapratama@gmail.com</span>
+                                </div>
+                            </div>
+
+                            <a href="https://www.google.com/maps/place/Kopi+Bubuk+Srikandi+Coffee+Banjarnegara/@-7.3885903,109.7203068,17z/data=!3m1!4b1!4m6!3m5!1s0x2e7aa9498567596b:0x7c32d5ca2a1eb12b!8m2!3d-7.3885903!4d109.7228817!16s%2Fg%2F11nxg1mm3h?authuser=0&entry=ttu&g_ep=EgoyMDI2MDMzMC4wIKXMDSoASAFQAw%3D%3D"
+                                class="d-flex align-items-center mb-4 kontak-item text-decoration-none">
+
+                                <div class="ikon-bulat me-3 shadow-sm flex-shrink-0">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Google_Maps_icon_%282026%29.svg/960px-Google_Maps_icon_%282026%29.svg.png"
+                                        alt="">
+                                </div>
+
+                                <div class="overflow-hidden">
+                                    <h6 class="mb-0 fw-bold text-dark">MAPS:</h6>
+                                    <span class="text-muted small text-break">Banjarsari RT 5 RW 1, Sokanandi,
+                                        Banjarnegara</span>
+                                </div>
+                            </a>
+
+                            <div class="d-flex align-items-center mb-4 kontak-item text-decoration-none">
+
+                                <div class="ikon-bulat me-3 shadow-sm flex-shrink-0">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/3840px-WhatsApp.svg.png"
+                                        alt="">
+                                </div>
+
+                                <div class="overflow-hidden">
+                                    <h6 class="mb-0 fw-bold text-dark">WhatsApp:</h6>
+                                    <span class="text-muted small text-break">0882 1651 4851</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8 col-md-7 text-start">
+                        <div class="kartu-kontak card border-0 shadow-sm h-100 p-4 p-lg-5 rounded-4 bg-white">
+                            <h5 class="fw-bold mb-4 text-dark text-center">CONNECT ON SOCIALS</h5>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <a href="https://www.linkedin.com/in/radithya-maheswara-tyaga-pratama-undefined-82a4b33b7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                                        target="_blank"
+                                        class="item-sosmed d-flex align-items-center p-3 text-decoration-none text-dark">
+                                        <div class="ikon-bulat me-3 shadow-sm">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/LinkedIn_icon.svg"
+                                                alt="LinkedIn">
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">LINKEDIN:</h6>
+                                            <span class="text-muted small">Radithya Maheswara Tyaga Pratama</span>
+                                        </div>
+                                    </a>
+
+                                    <a href="https://github.com/RadithyaMaheswaraTP" target="_blank"
+                                        class="item-sosmed d-flex align-items-center p-3 text-decoration-none text-dark">
+                                        <div class="ikon-bulat me-3 shadow-sm">
+                                            <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+                                                alt="GitHub">
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">GITHUB:</h6>
+                                            <span class="text-muted small">/RadithyaMaheswaraTP</span>
+                                        </div>
+                                    </a>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <a href="https://www.instagram.com/dithzsigma/" target="_blank"
+                                        class="item-sosmed d-flex align-items-center p-3 text-decoration-none text-dark">
+                                        <div class="ikon-bulat me-3 shadow-sm">
+                                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/960px-Instagram_logo_2022.svg.png"
+                                                alt="Instagram">
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">INSTAGRAM:</h6>
+                                            <span class="text-muted small">@dithzsigma</span>
+                                        </div>
+                                    </a>
+
+                                    <a href="https://www.tiktok.com/@radith_sigma" target="_blank"
+                                        class="item-sosmed d-flex align-items-center p-3 text-decoration-none text-dark">
+                                        <div class="ikon-bulat me-3 shadow-sm">
+                                            <img src="aset gambar/tiktok.jpg"
+                                                alt="TikTok">
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">TIKTOK:</h6>
+                                            <span class="text-muted small">@radith_sigma</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>

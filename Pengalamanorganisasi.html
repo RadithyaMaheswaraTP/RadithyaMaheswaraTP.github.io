@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengalaman Organisasi</title>
+    <link rel="stylesheet" href="	https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <!-- NAVBAR MULAI DISINI -->
+    <div class="container fixed-top mt-3">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold text-gradient" href="index.html">DithzzCV</a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#menuSaya">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuSaya">
+                    <ul class="navbar-nav ms-auto gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Tentang.html">Tentang</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Pendidikan.html">Pendidikan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-primary" href="Pengalamanorganisasi.html">Organisasi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Prestasi.html">Prestasi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Kemampuan.html">Kemampuan</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-primary text-white px-4 rounded-pill active"
+                                href="Kontak.html">Kontak</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <br><br><br>
+    <!-- NAVBAR SELESAI -->
+    <style>
+        .text-gradient {
+            background: linear-gradient(45deg, #0d6efd, #6610f2);
+            /* Warna Biru ke Ungu */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Efek Kaca Buram (Glassmorphism) dan Melayang */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            /* Untuk dukungan Safari */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            /* Membuat ujung navbar melengkung (pill shape) */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        /* Animasi Hover pada Link Menu */
+        .navbar-custom .nav-link {
+            font-weight: 500;
+            color: #495057;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #0d6efd;
+            /* Warna biru primary saat di-hover */
+        }
+
+        /* Garis bawah animasi saat di-hover (Kecuali tombol kontak) */
+        .navbar-custom .nav-link:not(.btn)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: #0d6efd;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-custom .nav-link:not(.btn):hover::after {
+            width: 70%;
+        }
+    </style>
+
+    <div class="container mt-5 text-center">
+        <label>
+            <h1 class="fw-bold">Pengalaman Berorganisasi</h1>
+        </label>
+        <div class="mx-auto bg-primary" style="height: 3px; width: 50px;"></div>
+
+        <div class="container my-5">
+            <div class="p-4 p-md-5 bg-white border rounded-4 shadow-sm text-center">
+
+                <span class="badge bg-light text-primary border px-3 py-2 mb-3 rounded-pill" style="font-size: 0.8rem;">
+                    SMKN 1 Bawang
+                </span>
+
+                <h2 class="fw-bold text-dark mb-4">Organisasi Siswa Intra Sekolah</h2>
+
+                <div class="mb-4 d-flex justify-content-center">
+                    <img src="aset gambar/logoOsis.png" alt="Logo Organisasi"
+                        style="width: 100px; height: 100px; object-fit: cover;">
+                </div>
+
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-8">
+                        <p class="text-muted" style="line-height: 1.6;">
+                            Saya bertanggung jawab dalam menciptakan identitas visual dan dokumentasi resmi seluruh
+                            kegiatan OSIS SMKN 1 BAWANG. Mengelola proses kreatif mulai dari pembuatan aset desain
+                            grafis untuk promosi acara hingga pengambilan foto dan video di lapangan. Berhasil menyusun
+                            arsip dokumentasi yang sistematis dan meningkatkan kualitas konten media sosial sekolah
+                            melalui visual yang konsisten dan menarik.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-8">
+                        <div id="carouselOsis" class="carousel slide carousel-fade shadow-sm rounded-3 overflow-hidden"
+                            data-bs-ride="carousel">
+
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselOsis" data-bs-slide-to="0"
+                                    class="active"></button>
+                                <button type="button" data-bs-target="#carouselOsis" data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselOsis" data-bs-slide-to="2"></button>
+                            </div>
+
+                            <div class="carousel-inner">
+                                <div class="carousel-item active" data-bs-interval="3000">
+                                    <div class="ratio ratio-16x9">
+                                        <img src="aset gambar/OSISsmkn1bawang.jpeg"
+                                            class="d-block w-100 object-fit-cover" alt="Kegiatan 1">
+                                    </div>
+                                </div>
+
+                                <div class="carousel-item" data-bs-interval="3000">
+                                    <div class="ratio ratio-16x9">
+                                        <img src="aset gambar/OSISmoment.jpeg" class="d-block w-100 object-fit-cover"
+                                            alt="Kegiatan 2">
+                                    </div>
+                                </div>
+
+                                <div class="carousel-item" data-bs-interval="3000">
+                                    <div class="ratio ratio-16x9">
+                                        <img src="aset gambar/OSISsekbid9.jpeg" class="d-block w-100 object-fit-cover"
+                                            alt="Kegiatan 3">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselOsis"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselOsis"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container my-5">
+            <div class="p-4 p-md-5 bg-white border rounded-4 shadow-sm text-center">
+
+                <span class="badge bg-light text-primary border px-3 py-2 mb-3 rounded-pill" style="font-size: 0.8rem;">
+                    SMKN 1 Bawang
+                </span>
+
+                <h2 class="fw-bold text-dark mb-4">Pengurus Harian Multimedia</h2>
+
+                <div class="mb-4 d-flex justify-content-center">
+                    <img src="aset gambar/logoMultimedia.png" alt="Logo Organisasi"
+                        style="width: 100px; height: 100px; object-fit: cover;">
+                </div>
+
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-8">
+                        <p class="text-muted" style="line-height: 1.6;">
+                            Saya berperan sebagai salah satu editor di Multimedia untuk membuat konten visual Multimedia
+                            seperti design poster dan editing video untuk berbagai event dan lomba yang diikuti
+                            Multimedia.Bertanggung jawab membuat visual yang menarik untuk konten yang ada di
+                            Multimedia.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-8">
+                        <div id="carouselMM" class="carousel slide carousel-fade shadow-sm rounded-3 overflow-hidden"
+                            data-bs-ride="carousel">
+
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselMM" data-bs-slide-to="0"
+                                    class="active"></button>
+                                <button type="button" data-bs-target="#carouselMM" data-bs-slide-to="1"></button>
+                                <button type="button" data-bs-target="#carouselMM" data-bs-slide-to="2"></button>
+                            </div>
+
+                            <div class="carousel-inner">
+                                <div class="carousel-item active" data-bs-interval="3000">
+                                    <div class="ratio ratio-16x9">
+                                        <img src="aset gambar/PHMultimedia.jpeg" class="d-block w-100 object-fit-cover"
+                                            alt="Kegiatan 1">
+                                    </div>
+                                </div>
+
+                                <div class="carousel-item" data-bs-interval="3000">
+                                    <div class="ratio ratio-16x9">
+                                        <img src="aset gambar/PHMultimedia2.jpeg" class="d-block w-100 object-fit-cover"
+                                            alt="Kegiatan 2">
+                                    </div>
+                                </div>
+
+                                <div class="carousel-item" data-bs-interval="3000">
+                                    <div class="ratio ratio-16x9">
+                                        <img src="aset gambar/MultimediaEkstra.jpeg"
+                                            class="d-block w-100 object-fit-cover" alt="Kegiatan 3">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselMM"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon"></span>
+                            </button>
+
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselMM"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+F
+
+</html>
