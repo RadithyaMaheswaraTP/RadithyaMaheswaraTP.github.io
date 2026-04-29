@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Sederhana</title>
+
+  <!-- Bootstrap 5 untuk layout dan komponen dasar -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       PENGATURAN UMUM
+       ============================================================ */
+    body {
+      background-color: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+
+    h5 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #6c757d;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       KARTU PEMBUNGKUS UTAMA
+       ============================================================ */
+    .kartu-utama {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+      padding: 24px;
+      width: 100%;
+      max-width: 620px;
+    }
+
+    /* ============================================================
+       LAYAR KALKULATOR
+       ============================================================ */
+    .layar {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* Teks kecil di atas layar (menampilkan ekspresi) */
+    .layar-ekspresi {
+      font-size: 14px;
+      color: #adb5bd;
+      text-align: right;
+      min-height: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Angka utama yang besar */
+    .layar-angka {
+      font-size: 36px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    /* ============================================================
+       TOMBOL KALKULATOR
+       ============================================================ */
+    .tombol {
+      width: 100%;
+      height: 56px;
+      border-radius: 10px;
+      border: none;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.08s ease;
+    }
+
+    /* Efek saat tombol ditekan */
+    .tombol:active {
+      transform: scale(0.93);
+      opacity: 0.85;
+    }
+
+    /* Warna tombol angka (abu-abu terang) */
+    .tombol-angka {
+      background-color: #f1f3f5;
+      color: #212529;
+    }
+    .tombol-angka:hover { background-color: #e2e6ea; }
+
+    /* Warna tombol operator (+, -, ×, ÷) — biru */
+    .tombol-operator {
+      background-color: #4361ee;
+      color: #ffffff;
+    }
+    .tombol-operator:hover { background-color: #3a56d4; }
+
+    /* Warna tombol sama dengan (=) — hijau */
+    .tombol-sama {
+      background-color: #2ec4b6;
+      color: #ffffff;
+    }
+    .tombol-sama:hover { background-color: #26a99e; }
+
+    /* Warna tombol AC (reset) — merah */
+    .tombol-ac {
+      background-color: #e63946;
+      color: #ffffff;
+    }
+    .tombol-ac:hover { background-color: #c1121f; }
+
+    /* Warna tombol hapus (⌫) dan persen (%) — oranye */
+    .tombol-utility {
+      background-color: #f4a261;
+      color: #ffffff;
+    }
+    .tombol-utility:hover { background-color: #e07e3a; }
+
+    /* ============================================================
+       PANEL RIWAYAT
+       ============================================================ */
+    .panel-riwayat {
+      border-left: 2px solid #f0f2f5;
+      padding-left: 20px;
+    }
+
+    /* Area scroll riwayat */
+    .daftar-riwayat {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    /* Scrollbar tipis agar tidak mengganggu tampilan */
+    .daftar-riwayat::-webkit-scrollbar { width: 4px; }
+    .daftar-riwayat::-webkit-scrollbar-thumb { background: #dee2e6; border-radius: 4px; }
+
+    /* Satu item riwayat */
+    .item-riwayat {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border: 1px solid #e9ecef;
+    }
+    .item-riwayat:hover { background: #e9ecef; }
+
+    /* Teks ekspresi dalam riwayat (kecil dan abu) */
+    .item-ekspresi {
+      font-size: 12px;
+      color: #868e96;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Teks hasil dalam riwayat (lebih besar dan tebal) */
+    .item-hasil {
+      font-size: 18px;
+      font-weight: 700;
+      color: #212529;
+    }
+
+    /* Teks saat riwayat masih kosong */
+    .riwayat-kosong {
+      font-size: 13px;
+      color: #adb5bd;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    /* Tombol hapus semua riwayat */
+    .btn-hapus-semua {
+      font-size: 12px;
+      color: #adb5bd;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .btn-hapus-semua:hover { color: #e63946; }
+
+    /* ============================================================
+       RESPONSIF — Layar kecil (HP)
+       Pada HP, riwayat tampil di bawah kalkulator
+       ============================================================ */
+    @media (max-width: 576px) {
+      .panel-riwayat {
+        border-left: none;
+        border-top: 2px solid #f0f2f5;
+        padding-left: 0;
+        padding-top: 16px;
+        margin-top: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="kartu-utama">
+    <div class="row g-0">
+
+      <!-- ======================================================
+           KOLOM KIRI: Kalkulator
+           ====================================================== -->
+      <div class="col-12 col-sm-7 pe-sm-4">
+
+        <!-- Layar tampilan angka -->
+        <div class="layar">
+          <div class="layar-ekspresi" id="layarEkspresi"></div>
+          <div class="layar-angka" id="layarAngka">0</div>
+        </div>
+
+        <!-- Grid Tombol (menggunakan Bootstrap row/col) -->
+        <div class="row g-2">
+
+          <!-- Baris 1: AC, ⌫, %, ÷ -->
+          <div class="col-3"><button class="tombol tombol-ac" onclick="tekanAC()">AC</button></div>
+          <div class="col-3"><button class="tombol tombol-utility" onclick="tekanHapusSatu()">⌫</button></div>
+          <div class="col-3"><button class="tombol tombol-utility" onclick="tekanPersen()">%</button></div>
+          <div class="col-3"><button class="tombol tombol-operator" onclick="tekanOperator('÷')">÷</button></div>
+
+          <!-- Baris 2: 7, 8, 9, × -->
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('7')">7</button></div>
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('8')">8</button></div>
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('9')">9</button></div>
+          <div class="col-3"><button class="tombol tombol-operator" onclick="tekanOperator('×')">×</button></div>
+
+          <!-- Baris 3: 4, 5, 6, − -->
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('4')">4</button></div>
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('5')">5</button></div>
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('6')">6</button></div>
+          <div class="col-3"><button class="tombol tombol-operator" onclick="tekanOperator('−')">−</button></div>
+
+          <!-- Baris 4: 1, 2, 3, + -->
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('1')">1</button></div>
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('2')">2</button></div>
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanAngka('3')">3</button></div>
+          <div class="col-3"><button class="tombol tombol-operator" onclick="tekanOperator('+')">+</button></div>
+
+          <!-- Baris 5: 0 (lebar 2 kolom), titik, = -->
+          <div class="col-6"><button class="tombol tombol-angka" onclick="tekanAngka('0')">0</button></div>
+          <div class="col-3"><button class="tombol tombol-angka" onclick="tekanKoma()">.</button></div>
+          <div class="col-3"><button class="tombol tombol-sama" onclick="tekanSamadengan()">=</button></div>
+
+        </div>
+        <!-- Akhir grid tombol -->
+      </div>
+      <!-- Akhir kolom kiri -->
+
+      <!-- ======================================================
+           KOLOM KANAN: Riwayat
+           ====================================================== -->
+      <div class="col-12 col-sm-5 panel-riwayat">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="mb-0">Riwayat</h5>
+          <button class="btn-hapus-semua" onclick="hapusSemuaRiwayat()">Hapus semua</button>
+        </div>
+
+        <!-- Daftar riwayat perhitungan -->
+        <div class="daftar-riwayat" id="daftarRiwayat">
+          <p class="riwayat-kosong" id="pesanKosong">Belum ada perhitungan</p>
+        </div>
+      </div>
+      <!-- Akhir kolom kanan -->
+
+    </div>
+  </div>
+  <!-- Akhir kartu-utama -->
+
+
+  <!-- ============================================================
+       JAVASCRIPT — Logika Kalkulator
+       ============================================================ -->
+  <script>
+    // ============================================================
+    // VARIABEL UTAMA
+    // angkaSekarang : angka yang sedang tampil di layar
+    // angkaPertama  : angka sebelum operator ditekan
+    // operatorAktif : operator yang dipilih (+, −, ×, ÷)
+    // harusGanti    : penanda apakah layar perlu diganti angka baru
+    // ============================================================
+    let angkaSekarang = '0';
+    let angkaPertama  = null;
+    let operatorAktif = null;
+    let harusGanti    = false;
+
+
+    // ============================================================
+    // FUNGSI: Update Layar
+    // Mengubah tampilan angka dan ekspresi di layar
+    // ============================================================
+    function updateLayar(ekspresi) {
+      document.getElementById('layarAngka').textContent = angkaSekarang;
+      if (ekspresi !== undefined) {
+        document.getElementById('layarEkspresi').textContent = ekspresi;
+      }
+    }
+
+
+    // ============================================================
+    // FUNGSI: Tekan Angka (0 - 9)
+    // ============================================================
+    function tekanAngka(angka) {
+      // Batasi input agar tidak melebihi 12 digit
+      if (angkaSekarang.replace('.', '').replace('-', '').length >= 12 && !harusGanti) return;
+
+      if (harusGanti) {
+        // Setelah operator ditekan, mulai angka baru
+        angkaSekarang = angka;
+        harusGanti = false;
+      } else {
+        // Sambung digit ke angka yang sudah ada
+        angkaSekarang = (angkaSekarang === '0') ? angka : angkaSekarang + angka;
+      }
+
+      updateLayar();
+    }
+
+
+    // ============================================================
+    // FUNGSI: Tekan Titik (koma desimal)
+    // ============================================================
+    function tekanKoma() {
+      if (harusGanti) {
+        // Mulai angka desimal baru
+        angkaSekarang = '0.';
+        harusGanti = false;
+      } else if (!angkaSekarang.includes('.')) {
+        // Tambahkan titik hanya jika belum ada
+        angkaSekarang += '.';
+      }
+      updateLayar();
+    }
+
+
+    // ============================================================
+    // FUNGSI: Tekan Operator (+, −, ×, ÷)
+    // ============================================================
+    function tekanOperator(op) {
+      // Jika ada perhitungan sebelumnya, selesaikan dulu (tanpa simpan riwayat)
+      if (angkaPertama !== null && !harusGanti) {
+        tekanSamadengan(true);
+      }
+
+      // Simpan angka pertama dan operator yang dipilih
+      angkaPertama  = parseFloat(angkaSekarang);
+      operatorAktif = op;
+      harusGanti    = true;
+
+      // Tampilkan ekspresi di layar kecil
+      updateLayar(angkaPertama + ' ' + op);
+    }
+
+
+    // ============================================================
+    // FUNGSI: Tekan Sama Dengan (=)
+    // Parameter tanpaRiwayat: jika true, hasil tidak disimpan ke riwayat
+    // ============================================================
+    function tekanSamadengan(tanpaRiwayat = false) {
+      // Pastikan ada angka pertama dan operator yang dipilih
+      if (angkaPertama === null || operatorAktif === null) return;
+
+      const angkaKedua = parseFloat(angkaSekarang);
+      let hasil;
+
+      // Hitung sesuai operator
+      if (operatorAktif === '+') hasil = angkaPertama + angkaKedua;
+      if (operatorAktif === '−') hasil = angkaPertama - angkaKedua;
+      if (operatorAktif === '×') hasil = angkaPertama * angkaKedua;
+      if (operatorAktif === '÷') {
+        if (angkaKedua === 0) {
+          // Tidak boleh membagi dengan nol
+          angkaSekarang = 'Error';
+          updateLayar('Tidak bisa ÷ 0');
+          angkaPertama  = null;
+          operatorAktif = null;
+          return;
+        }
+        hasil = angkaPertama / angkaKedua;
+      }
+
+      // Bulatkan hasil untuk menghindari angka desimal yang terlalu panjang
+      // Contoh: 0.1 + 0.2 di JS menghasilkan 0.30000000000000004
+      hasil = parseFloat(hasil.toFixed(10));
+
+      // Buat teks ekspresi untuk ditampilkan dan disimpan
+      const ekspresi = angkaPertama + ' ' + operatorAktif + ' ' + angkaKedua + ' =';
+
+      // Simpan ke riwayat (kecuali dipanggil dari tekanOperator)
+      if (!tanpaRiwayat) {
+        simpanRiwayat(ekspresi, hasil);
+      }
+
+      // Update layar dengan hasil
+      angkaSekarang = String(hasil);
+      updateLayar(ekspresi);
+
+      // Reset state untuk perhitungan berikutnya
+      angkaPertama  = null;
+      operatorAktif = null;
+      harusGanti    = true;
+    }
+
+
+    // ============================================================
+    // FUNGSI: Tekan Persen (%)
+    // Membagi angka sekarang dengan 100
+    // ============================================================
+    function tekanPersen() {
+      const nilai = parseFloat(angkaSekarang);
+      if (isNaN(nilai)) return;
+      angkaSekarang = String(parseFloat((nilai / 100).toFixed(10)));
+      updateLayar();
+    }
+
+
+    // ============================================================
+    // FUNGSI: Hapus Satu Karakter (⌫)
+    // ============================================================
+    function tekanHapusSatu() {
+      if (harusGanti) return; // Tidak ada yang perlu dihapus setelah operator
+
+      if (angkaSekarang.length <= 1 || (angkaSekarang.length === 2 && angkaSekarang[0] === '-')) {
+        angkaSekarang = '0'; // Jika hanya 1 digit, kembalikan ke 0
+      } else {
+        angkaSekarang = angkaSekarang.slice(0, -1); // Hapus karakter terakhir
+      }
+      updateLayar();
+    }
+
+
+    // ============================================================
+    // FUNGSI: AC — Reset semua ke kondisi awal
+    // ============================================================
+    function tekanAC() {
+      angkaSekarang = '0';
+      angkaPertama  = null;
+      operatorAktif = null;
+      harusGanti    = false;
+      updateLayar('');
+    }
+
+
+    // ============================================================
+    // FUNGSI: Simpan ke Riwayat
+    // Menambahkan item baru ke daftar riwayat
+    // ============================================================
+    function simpanRiwayat(ekspresi, hasil) {
+      const daftar     = document.getElementById('daftarRiwayat');
+      const pesanKosong = document.getElementById('pesanKosong');
+
+      // Sembunyikan pesan "belum ada perhitungan"
+      if (pesanKosong) pesanKosong.remove();
+
+      // Buat elemen HTML untuk item riwayat
+      const item = document.createElement('div');
+      item.className = 'item-riwayat';
+      item.innerHTML = `
+        <div class="item-ekspresi">${ekspresi}</div>
+        <div class="item-hasil">${hasil}</div>
+      `;
+
+      // Klik pada item riwayat → masukkan hasilnya ke kalkulator
+      item.addEventListener('click', function () {
+        angkaSekarang = String(hasil);
+        angkaPertama  = null;
+        operatorAktif = null;
+        harusGanti    = false;
+        updateLayar('');
+      });
+
+      // Tambahkan item baru di paling atas daftar (terbaru di atas)
+      daftar.insertBefore(item, daftar.firstChild);
+    }
+
+
+    // ============================================================
+    // FUNGSI: Hapus Semua Riwayat
+    // ============================================================
+    function hapusSemuaRiwayat() {
+      const daftar = document.getElementById('daftarRiwayat');
+      daftar.innerHTML = '<p class="riwayat-kosong" id="pesanKosong">Belum ada perhitungan</p>';
+    }
+  </script>
+
+</body>
+</html>
